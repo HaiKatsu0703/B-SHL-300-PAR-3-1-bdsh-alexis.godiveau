@@ -3,12 +3,29 @@
 case $1 in
 
     -f)
-        if [[ ${2:(-5)} == ".json" ]]
+        if [[ ${2:(-5)} != ".json" ]]
         then
-            touch $2
-        else 
             echo "Wrong file type"
-            exit 1
+            exit 1    
+        else
+            case $3 in
+                create)
+                    case $4 in
+                        database)
+                            touch $2
+                        ;;
+
+                        table)
+                            echo "je crée une table"
+                    esac
+                ;;
+
+
+            esac
+
+
+
+
         fi
         ;;
     -h)
