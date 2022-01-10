@@ -1,0 +1,28 @@
+#!/bin/bash
+
+#-------------------------Error handling---------------------------------------
+
+if [ $# -eq 0 ]
+  then
+    echo "No enought arguments"
+    exit 1
+fi
+
+if [ $1 == "-h" ]
+    then
+        echo "Usage: ./bdsh [OPTION]... [COMMAND] [REQUEST]
+            OPTION:
+              -h				display usage
+              -f FILE			json database file
+              -j                json formated output for select command" 
+fi
+
+if [ $1 == "-f" ] && [ ${2:(-5)} == ".json" ]
+    then
+        echo "Good file type"
+    else 
+        echo "Wrong file type"
+        exit 1
+fi
+
+#------------------------------------------------------------------------------
