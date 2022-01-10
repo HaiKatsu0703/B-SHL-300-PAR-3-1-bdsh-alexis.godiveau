@@ -1,0 +1,22 @@
+#!/bin/bash
+
+IFS=','
+
+echo -n -e '\t"' >> $2
+echo -n $5 >> $2
+echo '": [' >> $2
+
+read -ra array <<< "$6"
+    len=${#array[@]}
+    for (( i=0; i<$len; i++ )); do
+        echo -n -e '\t\t"' >> $2
+        echo -n "${array[$i]}" >> $2;
+        echo -n '"' >> $2
+        if [ $((i+1)) != $len ]
+            then
+                echo "," >> $2
+        fi
+    done
+echo "" >> $2
+echo -e "\t]" >> $2
+echo "}" >> $2
