@@ -3,10 +3,20 @@
 case $1 in
 
     -f)
-        echo "detect -f"
+        if [[ ${2:(-5)} == ".json" ]]
+        then
+            touch $2
+        else 
+            echo "Wrong file type"
+            exit 1
+        fi
         ;;
     -h)
-        echo "-h detected"
+        echo "Usage: ./bdsh [OPTION]... [COMMAND] [REQUEST]
+            OPTION:
+              -h				display usage
+              -f FILE			json database file
+              -j                json formated output for select command"
         ;;
     -j)
         echo "-j detected"
