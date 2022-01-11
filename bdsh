@@ -1,7 +1,4 @@
-#!/bin/bash
-
-IFS=','
-TAB=$'\t' 
+#!/bin/bash 
 
 case $1 in
 
