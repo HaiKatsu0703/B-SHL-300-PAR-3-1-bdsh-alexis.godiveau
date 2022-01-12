@@ -1,4 +1,4 @@
-#!/bin/bash 
+#!/bin/sh 
 
 case $1 in
 
@@ -17,9 +17,11 @@ case $1 in
                         ;;
                         table)
                             ./create_table "$1" "$2" "$3" "$4" "$5" "$6"
-                            ;;
+                        ;;
                     esac
                 ;;
+                insert)
+                    ./insert "$1" "$2" "$3" "$4" "$5" "$6"
             esac
         fi
         ;;

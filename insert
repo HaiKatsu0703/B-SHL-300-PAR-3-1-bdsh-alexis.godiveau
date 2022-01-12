@@ -1,0 +1,44 @@
+#!/bin/sh
+
+
+line=$(wc -l < $2)
+if [ $line != "1" ]
+    then
+        line=$((line-1))
+        sed -i "${line}d" $2
+        line=$((line))
+        sed -i "${line}d" $2
+        echo -n -e '\t' >> $2
+        echo '],' >> $2
+fi
+
+str="$5"
+array=($(echo $str | tr ',' '='))
+tab=($(echo ${array[0]} | tr '=' '\n'))
+len=${#tab[@]}
+
+
+echo -n -e '\t"' >> $2
+echo -n data_$4 >> $2
+echo '": [' >> $2
+echo -e '\t {' >> $2
+
+
+
+for (( i=0; i<$len; i=i+2 )); do
+    echo -e -n '\t\t"' >> $2
+    echo -n ${tab[i]} >> $2
+    echo -n '"' >> $2
+    echo -n ': "' >> $2
+    echo -n ${tab[i + 1]} >> $2
+    echo -n '"' >> $2
+    if [ $((i+2)) != $len ]
+        then
+            echo "," >> $2
+    fi
+done
+
+echo "" >> $2
+echo -e "\t }" >> $2
+echo -e "\t]" >> $2
+echo -e "}" >> $2

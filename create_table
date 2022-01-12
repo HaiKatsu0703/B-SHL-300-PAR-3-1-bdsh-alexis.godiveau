@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/sh
 
 line=$(wc -l < $2)
 if [ $line != "1" ]
@@ -13,7 +13,7 @@ fi
 
 
 echo -n -e '\t"' >> $2
-echo -n $5 >> $2
+echo -n desc_$5 >> $2
 echo '": [' >> $2
 
 str="$6"
