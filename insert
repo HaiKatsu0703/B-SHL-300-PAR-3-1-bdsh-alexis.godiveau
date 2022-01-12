@@ -1,5 +1,4 @@
-#!/bin/sh
-
+#!/bin/bash
 
 line=$(wc -l < $2)
 if [ $line != "1" ]
