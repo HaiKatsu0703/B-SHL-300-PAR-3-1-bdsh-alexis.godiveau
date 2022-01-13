@@ -1,0 +1,37 @@
+#!/bin/bash
+
+row=($(echo $5 | tr ',' '\n'))
+len=${#row[@]}
+
+
+for ((i=0; i<len; ++i)) do
+
+    echo -n ${row[i]}
+    if [ $((i+1)) != ${len} ]
+        then
+            echo -n '  | '
+    fi
+done
+
+echo ''
+echo '-----------------------'
+str=$(grep -n ${row[0]} $2)
+start=($(echo ${str[0]} | tr ':' '\n' | tr -d '"' | tr -d ',' ))
+length=${#start[@]}
+
+nbr=4
+for ((i=4; i<length; i=i+3)) do
+
+    for ((j=0; j<len; j++)) do
+        newstr=$(grep -n ${row[j]} $2)
+        cut=($(echo ${newstr} | tr ':' '\n' | tr -d '"' | tr -d ',' ))
+        echo -n ${cut[nbr]}
+        if [ $((j+1)) != ${len} ]
+            then
+                echo -n '  | '
+        fi
+    done
+    echo ""
+    nbr=$((nbr+3))
+
+done

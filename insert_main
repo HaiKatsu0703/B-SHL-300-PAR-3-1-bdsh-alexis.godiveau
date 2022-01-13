@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/bin/bash
 
 check=$(grep -n desc_$4 $2)
 str=$(grep -n data_$4 $2)
