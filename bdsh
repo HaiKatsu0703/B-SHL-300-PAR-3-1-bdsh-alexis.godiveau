@@ -1,4 +1,4 @@
-#!/bin/bash 
+#!/bin/bash
 
 case $1 in
 
@@ -21,42 +21,8 @@ case $1 in
                     esac
                 ;;
                 insert)
-                    check=$(grep -n desc_$4 $2)
-                    str=$(grep -n data_$4 $2)
-                    start=($(echo $str | tr ':' '\n'))
-
-                    str="$5"
-                    array=($(echo $str | tr ',' '='))
-                    tab=($(echo ${array[0]} | tr '=' '\n'))
-                    len=${#tab[@]}
-                    if [[ $check != "" && ${start[1]} == "" ]]
-                        then
-                            ./insert "$1" "$2" "$3" "$4" "$5" "$6"
-                        elif [[ $check != "" && ${start[1]} != "" ]]; then
-                            test=$(grep -n ] $2)
-                            end=($(echo $test | tr ':' '\n'))
-                            for (( i=0; ${end[i]} < ${start[0]} ; i=i+2)) do
-                                a=2
-                            done
-                            nbr=${end[$i]}
-                            nbr=$((nbr-1))
-                            sed -i "${nbr}d" $2
-                            sed -i "${nbr} i\     }," $2
-                            nbr=$((nbr+1))
-                            sed -i "${nbr} i\     {" $2
-                            nbr=$((nbr+1))
-                            for (( i=0; i < $len/2; i++)); do
-                                sed -i "${nbr} i\       "${tab[i]}"" $2
-                                nbr=$((nbr+1))
-                                sed -i "${nbr} i\       "${tab[i+1]}"" $2
-                                nbr=$((nbr+1))
-                            done
-                            sed -i "${nbr} i\     }" $2
-                            #echo ${start[0]}
-                            #echo ${end[$i]}
-                        else
-                            echo "This table doesn't exist"
-                    fi
+                    touch temp.txt
+                    ./insert_main "$1" "$2" "$3" "$4" "$5" "$6"
             esac
         fi
         ;;

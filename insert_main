@@ -1,0 +1,14 @@
+#!/bin/bash
+
+check=$(grep -n desc_$4 $2)
+str=$(grep -n data_$4 $2)
+start=($(echo $str | tr ':' '\n'))
+
+if [[ $check != "" && ${start[1]} == "" ]]
+    then
+        ./insert "$1" "$2" "$3" "$4" "$5" "$6"
+    elif [[ $check != "" && ${start[1]} != "" ]]; then
+        ./insert_data "$1" "$2" "$3" "$4" "$5" "${start[0]}"
+    else
+        echo "This table doesn't exist"
+fi

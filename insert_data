@@ -1,0 +1,31 @@
+#!/bin/bash
+
+echo "" > temp.txt
+write_test=($(echo $5 | tr ',' '='))
+write=($(echo ${write_test[0]} | tr '=' '\n'))
+len_write=${#write[@]}
+for (( i=0; i<$len_write; i=i+2 )); do
+    echo -n -e '\t\t"' >> temp.txt
+    echo -n "${write[i]}" >> temp.txt
+    echo -n '":' >> temp.txt
+    echo -n ' "' >> temp.txt
+    echo -n "${write[i+1]}" >> temp.txt
+    echo -n '"' >> temp.txt
+    if [ $((i+2)) != $len_write ]
+        then
+            echo "," >> temp.txt
+    fi
+done
+
+nbr=$6
+nbr=$((nbr+1))
+newstr=$(cat temp.txt)
+temparray=($(echo $newstr | tr '\n' '\n'))
+len=${#temparray[@]}
+sed -i "${nbr} i\     {" $2
+nbr=$((nbr+1))
+for (( i=0; i < $len; i=i+2)); do
+    sed -i "${nbr} i\       "${temparray[i]}"  "${temparray[i+1]}"" $2
+    nbr=$((nbr+1))
+done
+sed -i "${nbr} i\     }," $2
