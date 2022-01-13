@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/sh
 
 echo "" > temp.txt
 write_test=($(echo $5 | tr ',' '='))
