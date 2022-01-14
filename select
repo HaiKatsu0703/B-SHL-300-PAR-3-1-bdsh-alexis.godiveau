@@ -13,25 +13,63 @@ for ((i=0; i<len; ++i)) do
     fi
 done
 
+long=${#5}
+
 echo ''
-echo '-----------------------'
+for ((i=0; i<long*2; ++i)) do
+    echo -n '-'
+done
+echo ""
+
 str=$(grep -n ${row[0]} $2)
 start=($(echo ${str[0]} | tr ':' '\n' | tr -d '"' | tr -d ',' ))
 length=${#start[@]}
 
-nbr=4
-for ((i=4; i<length; i=i+3)) do
+grep1=$(grep -n data_$4 $2)
+chiffre=($(echo $grep1 | tr ':' '\n' ))
+grep2=$(grep -n ] $2)
+chiffre2=($(echo $grep2 | tr ':' '\n' ))
 
-    for ((j=0; j<len; j++)) do
-        newstr=$(grep -n ${row[j]} $2)
-        cut=($(echo ${newstr} | tr ':' '\n' | tr -d '"' | tr -d ',' ))
-        echo -n ${cut[nbr]}
-        if [ $((j+1)) != ${len} ]
-            then
-                echo -n '  | '
-        fi
-    done
-    echo ""
-    nbr=$((nbr+3))
-
+for ((i=0; $((${chiffre[0]})) > $((${chiffre2[i]})); i=i+2)) do
+    z=i
 done
+
+last=$((${chiffre2[z]}))
+number=${chiffre[0]}
+pos=0
+
+for ((j=$((${chiffre[0]})); j<last; j++, ((number=number+1)))) do
+    newstr=$(grep -n -w ${row[pos]} $2)
+    line_test=$(awk "NR==$number" $2)
+    cut=($(echo $line_test | tr ':' '\n' | tr -d '"' | tr -d ',' ))
+    if [[ ${cut[0]} == ${row[pos]} ]]
+        then
+            echo -n ${cut[1]}
+            if (( $((pos+1)) != $len )); then
+                echo -n '  | '
+                pos=$((pos+1))
+            else
+                pos=0
+                echo ""
+            fi
+
+    fi
+done
+
+
+#nbr=4
+#for ((i=4; i<length; i=i+3)) do
+#
+#    for ((j=0; j<len; j++)) do
+#        newstr=$(grep -n ${row[j]} $2)
+#        cut=($(echo ${newstr} | tr ':' '\n' | tr -d '"' | tr -d ',' ))
+#        echo -n ${cut[nbr]}
+#        if [ $((j+1)) != ${len} ]
+#            then
+#                echo -n '  | '
+#        fi
+#    done
+#    echo ""
+#    nbr=$((nbr+3))
+#
+#done
