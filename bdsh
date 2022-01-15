@@ -25,7 +25,20 @@ case $1 in
                     ./insert_main "$1" "$2" "$3" "$4" "$5" "$6"
                 ;;
                 select)
-                    ./select "$1" "$2" "$3" "$4" "$5" "$6"
+                    if [[  $# == 5 ]]; then
+                        ./select "$1" "$2" "$3" "$4" "$5" "$6"
+                    fi
+                    case $6 in
+                        where)
+                            ./where "$1" "$2" "$3" "$4" "$5" "$6" "$7"
+                        ;;
+                        *)
+                            if [[ $# == 7 ]]; then
+                                echo "error: This request doesn't exist."
+                                exit 1
+                            fi
+                        ;;
+                    esac
                 ;;
             esac
         fi

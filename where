@@ -1,0 +1,77 @@
+#!/bin/bash
+
+catch_row=($(echo $5 | tr ',' '\n'))
+len_row=${#catch_row[@]}
+arg6=($(echo $7 | tr ',' '\n' | tr '=' '\n'))
+len_data=${#arg6[@]}
+catch_data=$(grep -n data_$4 $2)
+start_data=($(echo $catch_data | tr ':' '\n' ))
+catch_end=$(grep -n ] $2)
+end_data=($(echo $catch_end | tr ':' '\n'))
+
+for ((z=0; $((${start_data[0]})) > $((${end_data[z]})); z=z+2)) do
+    a=1
+done
+
+aco=$(grep -n } $2)
+aco_end=($(echo $aco | tr ':' '\n' | tr -d ',' | tr -d '}'))
+number=$((${start_data[0]} + 1))
+
+for ((j=0; $((${aco_end[j]})) < $((${end_data[z]})); j++)) do
+    a=1
+done
+
+open_aco=$(grep -n '{' $2)
+aco_open=($(echo $open_aco | tr ':' '\n' | tr -d ',' | tr -d '}'))
+
+pos_row=0
+pos=0
+
+len_arg="$5"
+
+for ((i=0; i < $len_row; i++)) do
+        echo -n ${catch_row[i]}
+        if (( i + 1 < $len_row )); then
+            echo -n '  | '
+        fi
+done
+
+echo ""
+
+for ((i=0; i<${#len_arg} * 2; i++)) do
+    echo -n '-'
+done
+
+echo ""
+
+for ((i=0; i<$j; ++i)) do
+    pos=0
+    for ((p=$number; p < ${aco_end[i]}; p++, pos++)) do
+        var0=$(awk "NR==${number}" $2)
+        var=($(echo $var0 | tr -d '"' | tr -d ':' | tr -d ' ' | tr -d ','))
+        str=$(echo $7 | tr -d '=')
+        
+        if [[ $str == $var ]]
+            then
+                for ((m=0; m < $pos + $len_row && $pos_row != $len_row; m++)) do
+                    check_line=$(( $number - $pos + m ))
+                    newstr=$(awk "NR==${check_line}" $2)
+                    line_test=($(echo $newstr | tr -d '"' | tr -d ' ' | tr -d ','))
+                    cut=($(echo $line_test | tr ':' '\n'))
+                    if [[ ${cut[0]} == ${catch_row[pos_row]} ]]
+                        then
+                            echo -n ${cut[1]}
+                            if (($pos_row + 1 < $len_row)); then
+                                echo -n '  | '
+                            else
+                                echo ""
+                            fi
+                            pos_row=$((pos_row+1))
+                            m=0
+                    fi
+                done
+            pos_row=0
+        fi
+        number=$((number+1))
+    done
+done
