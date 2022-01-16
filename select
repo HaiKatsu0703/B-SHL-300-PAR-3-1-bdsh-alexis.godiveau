@@ -21,55 +21,50 @@ for ((i=0; i<long*2; ++i)) do
 done
 echo ""
 
-str=$(grep -n ${row[0]} $2)
-start=($(echo ${str[0]} | tr ':' '\n' | tr -d '"' | tr -d ',' ))
-length=${#start[@]}
 
-grep1=$(grep -n data_$4 $2)
-chiffre=($(echo $grep1 | tr ':' '\n' ))
-grep2=$(grep -n ] $2)
-chiffre2=($(echo $grep2 | tr ':' '\n' ))
+catch_data=$(grep -n data_$4 $2)
+start_data=($(echo $catch_data | tr ':' '\n' ))
+catch_end=$(grep -n ] $2)
+end_data=($(echo $catch_end | tr ':' '\n'))
 
-for ((i=0; $((${chiffre[0]})) > $((${chiffre2[i]})); i=i+2)) do
-    z=i
+aco=$(grep -n } $2)
+aco_end=($(echo $aco | tr ':' '\n' | tr -d ',' | tr -d '}'))
+number=$((${start_data[0]} + 1))
+
+for ((z=0; $((${start_data[0]})) > $((${end_data[z]})); z=z+2)) do
+    a=1
 done
 
-last=$((${chiffre2[z]}))
-number=${chiffre[0]}
+for ((j=0; $((${aco_end[j]})) < $((${end_data[z]})); j++)) do
+    a=1
+done
+
+pos_row=0
 pos=0
 
-for ((j=$((${chiffre[0]})); j<last; j++, ((number=number+1)))) do
-    newstr=$(grep -n -w ${row[pos]} $2)
-    line_test=$(awk "NR==$number" $2)
-    cut=($(echo $line_test | tr ':' '\n' | tr -d '"' | tr -d ',' ))
-    if [[ ${cut[0]} == ${row[pos]} ]]
-        then
-            echo -n ${cut[1]}
-            if (( $((pos+1)) != $len )); then
-                echo -n '  | '
-                pos=$((pos+1))
-            else
-                pos=0
-                echo ""
-            fi
-
-    fi
+for ((i=0; i<$j; ++i)) do
+    pos=0
+    for ((p=$number; p < ${aco_end[i]}; p++, pos++)) do
+        var0=$(awk "NR==$number" $2)
+        var=($(echo $var0 | tr -d '"' | tr ':' '\n' | tr -d ' ' | tr -d ','))
+        if [[ ${var[0]} == ${row[pos_row]} ]]
+            then
+                echo -n ${var[1]}
+                if (($pos_row + 1 < $len)); then
+                    echo -n '  | '
+                else
+                    echo ""
+                fi
+                pos_row=$((pos_row+1))
+                p=$((p-pos))
+                number=$((number-pos))
+                if (( pos_row+1 > $len ))
+                    then
+                        pos_row=0
+                        p=$((aco_end[i]))
+                        number=$((aco_end[i]))
+                fi
+        fi
+        number=$((number+1))
+    done
 done
-
-
-#nbr=4
-#for ((i=4; i<length; i=i+3)) do
-#
-#    for ((j=0; j<len; j++)) do
-#        newstr=$(grep -n ${row[j]} $2)
-#        cut=($(echo ${newstr} | tr ':' '\n' | tr -d '"' | tr -d ',' ))
-#        echo -n ${cut[nbr]}
-#        if [ $((j+1)) != ${len} ]
-#            then
-#                echo -n '  | '
-#        fi
-#    done
-#    echo ""
-#    nbr=$((nbr+3))
-#
-#done
